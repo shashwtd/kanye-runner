@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kanye Run</title>
+  <style>
+    body { 
+      margin: 0; 
+      overflow: hidden; 
+      background: black; 
+      font-family: 'Arial', sans-serif;
+    }
+    canvas { display: block; }
+    
+    #blood {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: url('./blood.png') center/cover no-repeat;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      z-index: 100;
+    }
+
+    #menu {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: linear-gradient(135deg, #000 0%, #222 50%, #000 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      color: white;
+      text-align: center;
+    }
+
+    #menu h1 {
+      font-size: 4rem;
+      margin: 20px 0;
+      text-shadow: 3px 3px 6px rgba(255, 0, 0, 0.5);
+      color: #ff6b6b;
+    }
+
+    #menu p {
+      font-size: 1.2rem;
+      margin: 10px 0;
+      color: #ccc;
+    }
+
+    #startBtn {
+      background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+      border: none;
+      color: white;
+      padding: 15px 30px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+    }
+
+    #startBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+    }
+
+    #gameUI {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      color: white;
+      font-size: 1.2rem;
+      z-index: 50;
+      display: none;
+    }
+
+    #instructions {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      text-align: center;
+      font-size: 1rem;
+      z-index: 50;
+      display: none;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="menu">
+    <h1>KANYE RUNNER</h1>
+    <p>Kanye is coming for you...</p>
+    <p>Run through the endless tunnels and survive!</p>
+    <button id="startBtn">START RUNNING</button>
+    <div style="margin-top: 30px; font-size: 0.9rem; color: #888;">
+      <p>Use WASD to move • Hold SHIFT to run faster</p>
+      <p>Click to look around • Don't let Kanye catch you!</p>
+    </div>
+  </div>
+
+  <div id="gameUI">
+    <div>Distance from Kanye: <span id="distance">0</span>m</div>
+    <div>Speed: <span id="speed">0</span></div>
+  </div>
+
+  <div id="instructions">
+    <p>WASD to move • SHIFT to run • Don't look back...</p>
+  </div>
+
+  <div id="blood"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
