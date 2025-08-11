@@ -366,6 +366,10 @@ function restartGame() {
   flashingActive = false;
   caughtTime = 0;
   
+  // Reset visual effects from epilepsy mode
+  scene.background = new THREE.Color(0x000000);
+  renderer.domElement.style.filter = 'none';
+  
   // Reset player position
   camera.position.set(0, 1.6, 0);
   player.velocity.set(0, 0, 0);
